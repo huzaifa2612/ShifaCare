@@ -1,0 +1,8 @@
+Team ID: [FILL]
+Team name: [FILL]
+University: [FILL]
+Members: [FILL all registered members]
+Project: ShifaCare AI Clinic Booking Assistant
+Public live demo: [FILL production HTTPS URL]
+Public demo video: [FILL Google Drive viewer URL, <=3 minutes]
+Public GitHub repository: [FILL public repository URL]

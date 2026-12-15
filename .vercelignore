@@ -1,0 +1,12 @@
+.env*
+.local
+tmp
+.git
+node_modules
+.next
+*.log
+test-results
+qa-evidence
+
+qa-evidence/
+*.zip
