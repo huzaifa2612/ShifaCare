@@ -1,76 +1,480 @@
-# ShifaCare Family Clinic, Islamabad
+<div align="center">
 
-A fictional patient booking assistant built for Infinity Hack ’26 at COMSATS University Lahore.
+  <img src="app/icon.svg" alt="ShifaCare logo" width="72" />
 
-**Final release handoff:** see [START_HERE.md](START_HERE.md) for the quickest deployment path and [FINAL_AUDIT.md](FINAL_AUDIT.md) for independent verification limits.
+  <h1>ShifaCare — AI-Powered Clinic Booking Assistant</h1>
 
-| Submission detail | Status |
+  <p><strong>Book, reschedule and manage clinic appointments through natural-language conversations.</strong></p>
+  <p>Built at Infinity Hack '26 · COMSATS University, Lahore Campus</p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+    <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+    <img src="https://img.shields.io/badge/Gemini-AI-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini AI" />
+  </p>
+
+  <p>
+    <a href="https://github.com/huzaifa2612/ShifaCare"><img src="https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="View repository" /></a>
+    <a href="#getting-started"><img src="https://img.shields.io/badge/Run_Locally-00685E?style=for-the-badge&logo=gnubash&logoColor=white" alt="Run locally" /></a>
+    <a href="#testing-and-quality-assurance"><img src="https://img.shields.io/badge/Testing_%26_QA-2563EB?style=for-the-badge" alt="Testing and QA" /></a>
+  </p>
+
+</div>
+
+---
+
+## Project Overview
+
+ShifaCare is a full-stack appointment-management system for a fictional family clinic in Islamabad. It enables patients to book, reschedule, cancel and check appointment availability by chatting in English or Roman Urdu. Reception staff can monitor appointments and their change history through a separate dashboard.
+
+The project was developed collaboratively during a three-hour hackathon challenge. Rather than letting an AI model directly modify clinic records, we designed the application so that the model interprets the patient's request while the backend controls availability, permissions, confirmation and database writes.
+
+This approach addresses scheduling conflicts and reduces repetitive administrative work without making appointment management dependent on an AI provider.
+
+> **Project scope:** A working hackathon MVP using fictional accounts and clinic data. It is an appointment assistant, not a medical diagnosis or treatment system.
+
+## Application Preview
+
+### Patient Portal
+
+<p align="center">
+  <img src="qa-evidence/review.png" alt="Patient portal showing a rescheduling proposal, current appointment and doctor schedules" width="900" />
+</p>
+<p align="center"><em>Patients review the proposed change before confirming it. The existing appointment stays unchanged during review.</em></p>
+
+### Reception Dashboard
+
+<p align="center">
+  <img src="qa-evidence/reception.png" alt="Reception dashboard showing appointment statistics, doctor and date filters, and change history" width="900" />
+</p>
+<p align="center"><em>Reception staff can monitor bookings, cancellations and appointment history in one place.</em></p>
+
+<details>
+<summary><strong>View mobile appointment conflict handling</strong></summary>
+
+<p align="center">
+  <img src="qa-evidence/small-conflict.png" alt="Mobile portal offering alternative appointment times when a requested slot is booked" width="320" />
+</p>
+<p align="center"><em>When a requested slot is unavailable, the assistant offers actual available alternatives.</em></p>
+
+</details>
+
+## Key Features
+
+| Patient Portal | Reception Portal |
 | --- | --- |
-| Team ID and name | Pending team details |
-| Members and university | Pending team details |
-| Public demo | Pending Vercel deployment |
-| Demo video | Pending recording on the live site |
-| Repository | Source ready, public URL pending |
+| English and Roman Urdu conversational assistant | View all patient appointments |
+| Book, reschedule and cancel appointments | Filter by doctor and date |
+| Check availability and browse 30-minute slots manually | Counts for booked, today's and cancelled visits |
+| Confirmation cards and alternative time suggestions | Automatic refresh approximately every five seconds |
+| Upcoming appointments and persistent chat context | Appointment change history and manual refresh |
+| Role-specific sign-in and responsive interface | Administrator-only reset of fictional demo data |
 
-## Try the demo
+### Engineering Highlights
 
-Select an account on the sign-in page or enter its email and the shared demo password `Demo123!`.
+- **AI with a controlled trust boundary:** Structured intent extraction, validated with Zod; schedule decisions and database operations remain server-controlled.
+- **Conflict-safe scheduling:** Availability is checked before a proposal is created and again at confirmation. PostgreSQL also enforces slot uniqueness.
+- **Explicit consent:** Every booking change requires a patient-owned, current confirmation proposal.
+- **Graceful degradation:** Gemini, OpenRouter, deterministic parsing and manual selection provide multiple ways to complete an appointment request.
+- **Persistent state:** Appointments, proposals, conversation context, sessions and change history are stored in PostgreSQL.
 
-| Account | Role or starting appointment |
+## Technology Stack
+
+| Layer | Technologies |
 | --- | --- |
-| reception@shifacare.example | Reception administrator |
-| bilal@shifacare.example | Bilal Hassan with Dr. Nadia Rehman on Thursday 17 December 2026 at 11:00 |
-| usama@shifacare.example | Usama Tariq with Dr. Kashif Mir on Wednesday 16 December 2026 at 16:00 |
-| rabia@shifacare.example | Rabia Anwar for her child with Dr. Amna Farooq on Thursday 17 December 2026 at 11:00 |
-| hira@shifacare.example | Hira Siddiqui, no visits |
+| Frontend | Next.js App Router, React, TypeScript, Tailwind CSS, Lucide React |
+| Backend | Next.js Route Handlers, Node.js, Zod |
+| Database | PostgreSQL, `pg`, Supabase |
+| AI integration | Google Gemini 3.5 Flash Lite, OpenRouter, rule-based fallback |
+| Deployment | Vercel, Supabase |
+| Testing | Node.js assertions, Playwright Core, axe-core, TypeScript |
 
-1. Use **Reset demo data** in reception before a new judging run. This removes all visits, conversations, proposals and audit history across devices, then restores the three starting visits in one transaction. Login and startup preserve existing data.
-2. In a separate browser profile, sign in as Bilal. Try “I'm busy the day after tomorrow. Can we move my visit to Friday, same time?” or “Parson busy hoon, Friday kar do.”
-3. Compare the proposed date with **My appointments**. The old date remains until **Confirm** or an explicit yes. **Cancel** on the review card discards the proposal.
-4. Check the live reception table and history. The table refreshes every five seconds when visible. Filter the doctor's visits by date.
-5. As Hira, request the same doctor on Friday at 11. Choose an alternative or type “11:30 is fine”, then confirm.
-6. Try “Kal dentist ki appointment book kar do” or use **Browse slots**. A visit’s **Reschedule** and **Cancel** controls also work without a model.
+## System Architecture
 
-## Stack and trust boundaries
+```mermaid
+flowchart TD
+    P["Patient portal"] --> API["Next.js API routes"]
+    R["Reception portal"] --> API
+    API --> AUTH["Session and role validation"]
+    AUTH --> CHAT["Conversation controller"]
+    AUTH --> DASH["Dashboard and demo reset"]
+    CHAT -->|Free text| AI["Gemini / OpenRouter / rule-based parser"]
+    AI --> Z["Validated structured intent"]
+    Z --> S["Scheduling engine"]
+    CHAT -->|Manual selection| S
+    S --> DB[("PostgreSQL / Supabase")]
+    S --> REVIEW["Patient reviews pending proposal"]
+    REVIEW -->|Explicit confirmation| CHECK["Revalidate and commit transaction"]
+    REVIEW -->|Reject| NO["No appointment changes"]
+    CHECK --> DB
+    DASH --> DB
+    DASH --> R
+```
 
-Next.js App Router, TypeScript, React, Tailwind CSS, Lucide, locally bundled fonts, PostgreSQL via `pg`, Zod, Gemini and OpenRouter. Production targets Supabase PostgreSQL and Vercel's Node runtime.
+The browser communicates with Next.js API routes rather than connecting directly to the database. The server obtains the patient identity from the authenticated session, not from the AI response or a browser-supplied patient ID.
 
-- The clinic clock in [lib/clock.ts](lib/clock.ts) defaults to Tuesday 15 December 2026 at 09:00 in Asia/Karachi. Booking decisions use that clock. Session and proposal expiry and history timestamps use elapsed real time. The original seed dates remain fixed when you change the demo clock.
-- [db/001_clinic.sql](db/001_clinic.sql) defines the private `shifa` schema with row-level security. The server uses the schema owner. Table access is never exposed to the browser. The installer uses per-user salts and scrypt password hashes. Random session tokens live in HttpOnly SameSite cookies, secure in production. PostgreSQL stores only their keyed digests. Logout revokes the session.
-- The server scopes each request to the authenticated user. Model inputs contain the current message and limited context for that user's request. No database credentials, SQL tools or other patients’ records enter the prompt. The [Gemini adapter](https://ai.google.dev/gemini-api/docs/openai) requests structured intent fields. A missing key, timeout, HTTP error or unusable structured response triggers [OpenRouter](https://openrouter.ai/docs/guides/features/structured-outputs). Zod rejects extra keys. The server generates all factual responses. The model cannot grant consent.
-- [lib/engine.ts](lib/engine.ts) reads the clinic schedules, checks 30-minute slots and computes actual alternatives. Every write requires a current patient-owned proposal. A 15-minute expiry, ownership check, row locks, single-use state and a partial unique index on booked doctor/time prevent replay and conflicts. A failed reschedule retains the previous visit. Change history commits with each successful mutation. Reset uses an exclusive PostgreSQL advisory lock.
-- Emergency messages direct patients to [Islamabad's 1122 emergency service](https://www.mci.gov.pk/Welcome/dir/2) or the nearest emergency department. The assistant does not diagnose or prescribe.
+### AI and Fallback Design
 
-## Local installation
+| Priority | Method | Responsibility |
+| --- | --- | --- |
+| 1 | Gemini (`gemini-3.5-flash-lite`) | Primary structured intent extraction |
+| 2 | OpenRouter (`openrouter/free`) | Secondary provider if the primary fails |
+| 3 | Deterministic parser | Handles supported English and Roman Urdu phrases without an AI provider |
+| 4 | Manual selection | Browse doctor schedules and manage appointments directly through UI controls |
 
-Use Node 24, npm and an empty PostgreSQL database. In Windows PowerShell use `npm.cmd` and `npx.cmd` if script execution is restricted.
+Missing keys, provider errors, timeouts and invalid structured responses trigger fallback handling. Gemini has a 6.5-second timeout; OpenRouter has an 8.5-second timeout. The interface identifies basic language mode when it is used.
 
-1. Run `npm ci`. Copy `.env.example` to `.env.local`. Set `DATABASE_URL` to your own database and add a fresh `SESSION_SECRET`. Generate it with `node -p "require('node:crypto').randomBytes(32).toString('hex')"`.
-2. Run `npm run db:setup` once. It installs the migration, accounts and [seed](db/seed.sql) in a transaction. It refuses to replace an existing schema. Do not run this on each deployment.
-3. Run `npm run dev` and open [localhost](http://localhost:3000). For a production build, run `npm run build` and `npm start`.
+The LLM extracts the intended action, doctor, date and time; it cannot grant consent, execute SQL or decide whether a slot is actually available. ShifaCare integrates pretrained models through APIs. No model was trained or fine-tuned for this project.
 
-| Variable | Purpose |
+## How It Works
+
+Consider Bilal, who already has an appointment with Dr. Nadia on Thursday, 17 December at 11:00.
+
+1. He enters: **"Parson busy hoon, meri appointment Friday same time kar do."**
+2. The assistant identifies a rescheduling request and the relevant date/time references.
+3. The backend resolves the dates against the configured clinic clock, finds Bilal's own appointment and checks the doctor's schedule and existing bookings.
+4. A pending proposal displays the existing appointment and the new time, Friday, 18 December at 11:00, if it is available.
+5. Bilal confirms or rejects the proposal. No appointment is modified before confirmation.
+6. On confirmation, the server rechecks ownership, availability and expiry before applying the change in a transaction.
+7. The patient dashboard updates; reception retrieves the updated visit and change history on its next refresh.
+
+### Scheduling and Double-Booking Prevention
+
+The engine validates working days, clinic hours, past dates, half-hour slot alignment and the closing-time boundary. Alternative search checks actual bookings and schedules within a maximum 60-day lookahead.
+
+Availability checks alone cannot prevent a race between two simultaneous confirmations. ShifaCare therefore uses a partial unique index in PostgreSQL:
+
+```sql
+CREATE UNIQUE INDEX one_booked_slot
+ON appointments (doctor_id, starts_at)
+WHERE status = 'BOOKED';
+```
+
+Together with transactions, row-level locks and conflict handling, this ensures only one active booking can occupy a particular doctor/time slot. Cancelled appointments do not block that slot. If a reschedule conflicts, the original appointment remains intact and the patient receives alternative options.
+
+Pending proposals expire after **15 minutes of real time** and are single-use. Rejected, expired, foreign or previously handled proposals cannot successfully change an appointment.
+
+## Database Design
+
+All application data is stored in a private PostgreSQL schema named `shifa`.
+
+| Table | Responsibility |
 | --- | --- |
-| DATABASE_URL | Server-only PostgreSQL connection string. Use a dedicated database. |
-| SESSION_SECRET | Random secret of at least 32 characters. |
-| CLINIC_TODAY, CLINIC_TIME | ISO calendar date and 24-hour local time, default 2026-12-15 and 09:00. |
-| GEMINI_API_KEY, GEMINI_MODEL | Primary provider with `gemini-3.5-flash-lite`. Set both in the server's ignored `.env.local`. |
-| OPENROUTER_API_KEY, OPENROUTER_MODEL | Secondary provider with [openrouter/free](https://openrouter.ai/openrouter/free). Set both in `.env.local`. |
-| TEST_DATABASE_URL | Optional localhost connection with CREATEDB for isolated tests. |
+| `users` | Patient and reception identities, roles and password hashes |
+| `sessions` | Session token digests and expiration |
+| `doctors` | Doctor profiles and specialties |
+| `schedules` | Weekly working days and opening/closing times |
+| `appointments` | Booked and cancelled patient visits |
+| `proposals` | Pending, accepted, rejected, expired and conflicting proposals |
+| `chat_messages` | Persistent patient conversation history |
+| `conversation_state` | Patient-specific context for follow-up requests |
+| `changes` | Audit history of successful booking, move and cancellation operations |
 
-## Production deployment
+The database uses primary and foreign keys, check constraints, indexes and transactional operations. Row-level security is enabled on the private tables; the application connects server-side using the schema owner, so per-patient access control is enforced by server authorization and scoped SQL queries.
 
-1. Reuse the already initialized dedicated Supabase project if available; otherwise make a new one. Copy the [transaction pooler](https://supabase.com/docs/guides/database/connecting-to-postgres/serverless-drivers) URI from **Connect**. Use the full `postgres.PROJECT` user, URL-encoded password and pooler hostname. Keep TLS verification enabled.
-2. Configure the Supabase pooler URI and both providers in the ignored `.env.local`. The database client uses the [Supabase CA](https://supabase.com/docs/guides/platform/ssl-enforcement) and verifies the hostname. Only the password component of the URI should be percent-encoded. Optional `.env.deploy` overrides the database and session configuration for deployment. Its template database placeholder falls back to the local pooler setting. The deployment script prefers API credentials from `.env.local`.
-3. Run `npx vercel login` then `npm run deploy`. If you have multiple teams, set `VERCEL_SCOPE` to the chosen team slug. The script detects the schema, seeds only a fresh one, links a dedicated project named from a hash of the Supabase project user and sends production variables through [Vercel CLI stdin](https://vercel.com/docs/cli/env). It replaces matching production variables in that project and runs [production deployment](https://vercel.com/docs/cli/deploy). Do this before the contest deadline.
-4. Use the production domain. Turn off deployment protection for the demo if public access is blocked. Run `npm run verify -- https://YOUR-PRODUCTION-DOMAIN` to check landing access, all logins, dashboards and logout without mutating visits. Test in a private window and on mobile data. Check for Gemini attribution on an ordinary free-text request.
-5. Fill in the submission table. Record the workflow on the deployed app in three minutes or less. Verify the public video, repository and live links before submitting.
+### Authentication, Privacy and Safety
 
-## Verification and limits
+- Salted scrypt password hashing and random session tokens stored as HMAC digests.
+- Eight-hour sessions with HttpOnly, SameSite cookies and Secure cookies in production.
+- Server-side role checks, patient-owned proposal validation and parameterized database queries.
+- Strict Zod validation for chat and authentication, plus request-origin checks for JSON mutations.
+- AI input limited to the current message and selected conversational context; no database tools or credentials are passed to the model.
+- Supported emergency, privacy and medical-advice requests receive conservative responses rather than routine booking proposals.
 
-- Run `npm run typecheck`, `npm run build`, then `npm test`. The suite creates a randomly named local test database, starts the built server on a free loopback port, and drops only that generated database. It refuses remote test connections. Provider tests intercept calls with controlled JSON, invalid output and outages.
-- Run `npm test -- --browser` with Chrome installed for the same tests plus desktop and narrow-screen flows. Screenshots are ignored under `tmp/`. Set `BROWSER_CHANNEL=msedge` to use Edge.
-- This is a public demonstration with shared fictional accounts, including a reset-capable admin. Do not enter personal health information. Anyone with a demo login can access that fictional account's history.
-- Include `--judge` to run the schedule matrix, forced write race, restart test and Chrome accessibility checks. The suite accepts a local `TEST_DATABASE_URL` in `.env.test.local`. Add `--live-ai` only when you want two real prompts with fictional data. That check requires both API keys and expects Gemini to handle both requests.
-- Gemini has a 6.5 second timeout and OpenRouter has 8.5 seconds. Basic mode is the final fallback for common phrasing. The manual path works independently. Alternative search looks ahead up to 60 days. The chat view displays the most recent 60 messages.
-- Public deployment, ongoing model quota and physical mobile access still need verification. See [QA_REPORT.md](QA_REPORT.md).
+These measures are implemented safeguards for a demo, not a security or healthcare compliance certification.
+
+## Project Structure
+
+```text
+ShifaCare/
+├── app/
+│   ├── api/
+│   │   ├── session/route.ts
+│   │   ├── chat/route.ts
+│   │   └── dashboard/route.ts
+│   ├── page.tsx
+│   ├── layout.tsx
+│   ├── clinic.tsx
+│   ├── patient.tsx
+│   ├── reception.tsx
+│   ├── shared.tsx
+│   ├── art.tsx
+│   ├── globals.css
+│   └── icon.svg
+├── lib/
+│   ├── auth.ts
+│   ├── chat.ts
+│   ├── provider.ts
+│   ├── language.ts
+│   ├── engine.ts
+│   ├── clock.ts
+│   ├── db.ts
+│   ├── connection.mjs
+│   ├── dashboard.ts
+│   └── types.ts
+├── db/
+│   ├── 001_clinic.sql
+│   └── seed.sql
+├── scripts/
+│   ├── setup.mjs
+│   ├── deploy.mjs
+│   ├── verify.mjs
+│   ├── test.mjs
+│   ├── browser.mjs
+│   ├── judge.mjs
+│   ├── judge-browser.mjs
+│   └── mock-provider.cjs
+├── qa-evidence/
+├── .env.example
+├── .gitignore
+├── .vercelignore
+├── package.json
+├── package-lock.json
+├── next.config.ts
+├── postcss.config.mjs
+├── tsconfig.json
+├── PROJECT_STATE.md
+├── QA_REPORT.md
+└── README.md
+```
+
+Generated dependencies, build output, local database files and private environment files are omitted from the tree.
+
+| Module | What it does |
+| --- | --- |
+| `app/clinic.tsx` | Sign-in, role-specific portal selection, refresh and UI state |
+| `app/patient.tsx`, `app/reception.tsx` | Patient chat and appointment controls; reception filters, totals and history |
+| `app/shared.tsx`, `art.tsx`, `globals.css` | Shared UI helpers, illustrations and responsive styling |
+| `lib/auth.ts` | Login, logout, session verification and role authorization |
+| `lib/chat.ts`, `lib/language.ts` | Conversation orchestration, structured command schemas, date parsing, basic language mode and safety guards |
+| `lib/provider.ts` | Model API adapters, intent extraction and provider failover |
+| `lib/engine.ts`, `lib/clock.ts` | Availability, proposals, confirmation and deterministic clinic date/time logic |
+| `lib/db.ts`, `lib/connection.mjs` | Connection configuration, pooling, transactions and error responses |
+| `lib/dashboard.ts`, `lib/types.ts` | Role-scoped dashboard queries, reset operations and shared data types |
+| `db/` | Database migration, doctor schedules and initial demo visits |
+| `scripts/` | Database installation, deployment helpers, smoke checks, integration and browser tests |
+| `qa-evidence/`, `QA_REPORT.md` | Recorded test output, screenshots and development QA findings |
+
+## API Reference
+
+The API uses session-cookie authentication. There are three route paths with the following supported methods:
+
+| Method | Endpoint | Purpose | Access |
+| --- | --- | --- | --- |
+| POST | `/api/session` | Sign in or sign out | Public login; session logout |
+| GET | `/api/dashboard` | Retrieve role-specific dashboard data | Authenticated |
+| POST | `/api/dashboard` | Reset fictional demonstration records | Reception only |
+| POST | `/api/chat` | Process text, schedule checks, slot selection and confirmation commands | Patient only |
+
+For example, an authenticated patient's chat request can contain this JSON:
+
+```json
+{
+  "kind": "text",
+  "text": "Book an appointment with Dr. Nadia tomorrow at 11:30"
+}
+```
+
+The chat endpoint streams newline-delimited JSON (`application/x-ndjson`) for progress and then the updated dashboard. For example, a progress event is:
+
+```json
+{"stage":"Understanding your request"}
+```
+
+A successful final event contains a `data` object with the patient's own dashboard, messages and any current proposal. It is not an unconditional booking confirmation.
+
+Non-streaming API errors include HTTP 400 (invalid request), 401 (authentication required or invalid credentials), 403 (forbidden action) and 503 (unavailable backend). Once chat streaming begins, errors such as missing appointments or stale proposals are returned as JSON error events within the stream rather than changing the HTTP status.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 24 and npm
+- A dedicated, empty PostgreSQL database (local or Supabase)
+- A Gemini API key for the primary AI provider (optional for basic/manual mode)
+- An OpenRouter API key for secondary fallback (optional for local use)
+
+### 1. Clone and install
+
+Open Windows PowerShell:
+
+```powershell
+git clone https://github.com/huzaifa2612/ShifaCare.git
+cd ShifaCare
+npm.cmd ci
+```
+
+### 2. Configure environment variables
+
+```powershell
+Copy-Item .env.example .env.local
+node -p "require('node:crypto').randomBytes(32).toString('hex')"
+```
+
+Open `.env.local`, set your own database connection string and paste the generated random value as `SESSION_SECRET`. Fill in any AI provider credentials you want to use.
+
+| Variable | Configuration |
+| --- | --- |
+| `DATABASE_URL` | Your PostgreSQL connection URI. For Supabase, use the transaction pooler URI with verified TLS and an encoded password. |
+| `SESSION_SECRET` | Fresh random secret of at least 32 characters |
+| `CLINIC_TODAY` | Fixed demo date, defaults to `2026-12-15` |
+| `CLINIC_TIME` | Fixed demo time, defaults to `09:00` |
+| `GEMINI_API_KEY` | Your Gemini key |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
+| `OPENROUTER_API_KEY` | Your OpenRouter key |
+| `OPENROUTER_MODEL` | `openrouter/free` |
+
+Keep the actual `.env.local` private. Only the template, `.env.example`, belongs in the repository.
+
+### 3. Initialize the database
+
+```powershell
+npm.cmd run db:setup
+```
+
+Run this **once on a new dedicated database**. The installer creates the private schema, five fictional accounts, three doctors and initial appointments in one transaction. It does not overwrite an existing clinic schema.
+
+### 4. Start the application
+
+```powershell
+npm.cmd run dev
+```
+
+Open **[http://localhost:3000](http://localhost:3000)**.
+
+For production-mode testing:
+
+```powershell
+npm.cmd run build
+npm.cmd start
+```
+
+## Try the Demo
+
+The clinic clock is fixed to **15 December 2026, 09:00 AM (Asia/Karachi)** by default, so the original hackathon scenarios remain reproducible. Booking checks use this clock; session/proposal expiry and history timestamps use real time.
+
+### Demo Accounts
+
+All five fictional accounts use the intentionally public demo password: `Demo123!`.
+
+| Account | Role / Initial Appointment |
+| --- | --- |
+| `reception@shifacare.example` | Reception administrator |
+| `bilal@shifacare.example` | Dr. Nadia — 17 Dec 2026, 11:00 |
+| `usama@shifacare.example` | Dr. Kashif — 16 Dec 2026, 16:00 |
+| `rabia@shifacare.example` | Dr. Amna — 17 Dec 2026, 11:00 |
+| `hira@shifacare.example` | No initial appointments |
+
+### Doctor Schedule
+
+All visits last 30 minutes; the clinic is closed Saturday and Sunday.
+
+| Doctor | Specialty | Working Days | Hours (PKT) |
+| --- | --- | --- | --- |
+| Dr. Nadia Rehman | General Physician | Mon–Fri | 10:00–13:00 |
+| Dr. Kashif Mir | Dentist | Mon, Wed, Fri | 15:00–18:00 |
+| Dr. Amna Farooq | Paediatrician | Tue, Thu | 11:00–14:00 |
+
+### Suggested Requests
+
+| Account | Example |
+| --- | --- |
+| Bilal | “Parson busy hoon, Friday kar do.” |
+| Usama | “Move my dentist appointment to Monday at 5:30 pm.” |
+| Rabia | “Jumeraat ko nahi aa sakti, aglay mangal 12:30 kar do.” |
+| Hira | “Book an appointment with Dr. Nadia tomorrow at 11:30.” |
+
+Review the response and confirm the proposed change. Open reception in a separate browser profile to see the updated appointments and history. You can also use **Browse slots** without AI.
+
+> The **Reset demo data** action clears all demo appointments, proposals, conversations and change history, then restores the initial three visits. Use it only in your own dedicated demonstration environment. Do not enter real patient information into these shared demo accounts.
+
+## Testing and Quality Assurance
+
+The [development QA report](QA_REPORT.md) records the results below from a disposable local PostgreSQL database and a production build. Supabase connectivity was checked separately.
+
+| Verification | Recorded Result |
+| --- | --- |
+| TypeScript type checking and production build | Passed |
+| Integration test groups | 31 passed |
+| Additional natural-language prompt probes | 19 passed after fixes |
+| Doctor/day schedule combinations | 21 checked |
+| Concurrent booking and stale proposal tests | Passed |
+| Restart persistence and access-control tests | Passed |
+| Desktop and narrow-screen Chrome flows | Passed |
+| Automated accessibility scans | 11 sampled states, no reported violations |
+| Live Gemini intent checks | Two successful requests |
+| OpenRouter failover | Controlled failure tests passed; live free-model responses were inconsistent |
+
+These are development test results, not an official competition score or comprehensive accessibility/security audit.
+
+### Run the tests
+
+Use a local PostgreSQL server and an account with `CREATEDB` permission. Set `TEST_DATABASE_URL` in an ignored `.env.test.local` file, pointing to the local server. The harness creates a disposable test database and refuses remote test connections.
+
+```powershell
+npm.cmd run typecheck
+npm.cmd run build
+npm.cmd test
+```
+
+For the expanded judge and browser checks (Chrome installed):
+
+```powershell
+npm.cmd test -- --judge --browser
+```
+
+Append `--live-ai` only for live model checks with both provider keys configured. Do not point tests or reset operations at a shared production database.
+
+See the [recorded test output](qa-evidence/results.txt) for detailed test evidence.
+
+## Deployment
+
+ShifaCare uses a Vercel-compatible Next.js deployment with a Supabase-hosted PostgreSQL database. The repository includes a deployment helper and a verification script. Supabase setup and all five account login/dashboard checks were recorded in the QA report; public Vercel deployment was reported after that development checkpoint.
+
+- **Source:** [github.com/huzaifa2612/ShifaCare](https://github.com/huzaifa2612/ShifaCare)
+- **Hosting:** Vercel (application), Supabase (database)
+- **Configuration:** Server-only environment variables in Vercel; no private credentials in source control.
+
+<!-- Add the actual public Live Demo and Demo Video URLs here when available. -->
+
+## Limitations and Future Improvements
+
+| Current Limitation | Possible Improvement |
+| --- | --- |
+| Fixed demo clock, three seeded doctors and shared fictional accounts | Patient registration and configurable clinic administration |
+| Reception refresh uses polling | WebSocket-based live updates |
+| Language fallback supports a limited set of phrases | Broader multilingual and conversational coverage |
+| AI availability depends on external providers | More robust provider monitoring and evaluation |
+| No dedicated doctor portal or reminder services | Doctor dashboards and email/SMS appointment reminders |
+| Demo-only security and privacy model | Production-grade authentication, privacy controls and operational monitoring |
+
+ShifaCare is not intended for real-world diagnosis, treatment, emergency triage or clinical record management in its present form.
+
+## Hackathon and Team
+
+| Detail | Information |
+| --- | --- |
+| Event | Infinity Hack '26 |
+| Organizer | Infinity Wave |
+| Venue | COMSATS University, Lahore Campus |
+| Date | December 15, 2026 |
+| Development Duration | 3 hours |
+| Project | AI-powered healthcare appointment management |
+
+### Team Members
+
+| Name | University |
+| --- | --- |
+| Abdul Wahab | The University of Lahore |
+| Muhammad Huzaifa | The University of Lahore |
+
+ShifaCare was collaboratively developed by Abdul Wahab and Muhammad Huzaifa during Infinity Hack '26, organized by Infinity Wave at COMSATS University, Lahore Campus, on December 15, 2026.
+
+---
+
+<p align="center">
+  <strong>ShifaCare</strong> · Conversational AI with reliable, server-controlled scheduling
+</p>
