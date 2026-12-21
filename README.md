@@ -65,7 +65,7 @@ This approach addresses scheduling conflicts and reduces repetitive administrati
 ## Key Features
 
 | Patient Portal | Reception Portal |
-| --- | --- |
+| ---- | ---- |
 | English and Roman Urdu conversational assistant | View all patient appointments |
 | Book, reschedule and cancel appointments | Filter by doctor and date |
 | Check availability and browse 30-minute slots manually | Counts for booked, today's and cancelled visits |
