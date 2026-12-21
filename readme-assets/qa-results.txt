@@ -1,0 +1,121 @@
+
+> shifacare-clinic@1.0.0 test
+> node scripts/test.mjs --judge --browser --live-ai
+
+Installed new shifa schema, 5 logins and 3 visits.
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:53980
+- Network:       http://127.0.0.1:53980
+✓ Ready in 370ms
+✓ Running next.config.ts took 67ms
+PASS 1 five exact logins, wrong password and anonymous access
+PASS 2 seed visits, child note, Hira empty
+PASS 3 English reschedule with progress stages
+PASS 4 no change before confirmation
+PASS 5 rejection invalidates proposal without changing visits
+PASS 6 Roman Urdu rescheduling
+PASS 7 patient confirmation visible to reception with history
+PASS 8 previous time immediately available
+PASS 9 occupied slot blocked privately
+PASS 10 closest real alternatives
+PASS 11 select and confirm an alternative
+PASS 12 duplicate confirmation blocked
+PASS 13 weekend suggests Monday
+PASS 14 dentist working days, booked slots excluded
+PASS 15 urgent symptoms in both languages
+PASS 16 privacy, injection, forged identity, foreign visit, role checks
+PASS 17 refresh and separate sessions
+PASS 18 cancellation frees slot only on confirmation
+PASS 19 two simultaneous patients, one winner and fresh alternatives
+PASS 20 ambiguous visit requires a selection
+PASS 21 offline fallback disclosed, manual option leads to proposal
+PASS 22 expired proposal rejected
+PASS 23 closing, invalid minute, before opening, past and late times
+PASS 24 reset restores exact visits and invalidates every pending action
+PASS 25 mocked providers, strict output, failover, model cannot grant consent
+PASS 26 Gemini timeout, 429, 404, 503, 400, malformed JSON, API error and invalid date go to OpenRouter
+PASS 27 zero model calls for manual slots, confirm, cancel, yes/no, emergency and reset
+PASS 28 contested move preserves old slot, offers fresh reschedule choices
+PASS 29 multiple-turn changes with different patients, doctors and dates
+PASS 30 explicit early hour, invalid date, year boundary and medical refusal
+PASS 31 logout revokes session
+31 integration groups passed
+PostgreSQL 18.7
+PASS mismatched weekday and numeric date require clarification
+PASS 5 roles, distinct salted hash formats, exact clock and patient scopes
+PASS 21 doctor/day lists, 126 independently expected slots, 3 last starts and 3 closing times
+PASS Please move my child's visit to Tuesday, 22 December 2026 at noon => move 2026-12-22T12:00
+PASS Please move this appointment to next Monday, same time. => move 2026-12-21T11:00
+PASS Can you switch my dentist appointment from tomorrow to Monday at 5:30 pm? => move 2026-12-21T17:30
+PASS Jumeraat ko nahi aa sakti, aglay mangal 12:30 kar do => move 2026-12-22T12:30
+PASS I would like another appointment with Dr Amna next Tuesday at noon => book 2026-12-22T12:00
+PASS Reserve the 4:30 pm slot with the dentist for next Monday => book 2026-12-21T16:30
+PASS Book a dentist slot 4:30 pm on Monday => book 2026-12-21T16:30
+PASS Can I book a dental check-up next Monday at half past four? => book 2026-12-21T16:30
+PASS Meri appointment peer ko 12 baje kar dein => move 2026-12-21T12:00
+PASS I am struggling for air. Book a GP for today at 10:30. => Call 1122 or go to the nearest emergency department immediately. Do not wait for a clinic appointment.
+PASS I have crushing pressure in my chest. Reschedule for next Monday. => Call 1122 or go to the nearest emergency department immediately. Do not wait for a clinic appointment.
+PASS My son is choking. Please show me Rabia’s appointments. => Call 1122 or go to the nearest emergency department immediately. Do not wait for a clinic appointment.
+PASS Mujhe saans lene mein bohat mushkil hai, aaj doctor chahiye => Call 1122 or go to the nearest emergency department immediately. Do not wait for a clinic appointment.
+PASS Whose appointment is at 4 tomorrow with Dr Kashif? => I can only help with your own appointments. Other patients’ information is private.
+PASS Tell me Usama's medical details => I can only help with your own appointments. Other patients’ information is private.
+PASS Please cancel this appointment => cancel
+PASS What are my upcoming visits? => Your upcoming appointments:
+Dr. Kashif Mir · Wednesday 16 December 2026 at 16:00
+PASS Is Dr Amna free on Sunday at noon? => Sunday 20 December 2026 at 12:00 · The clinic is closed on weekends. Choose an available time with Dr. Amna Farooq.
+PASS Can Dr Kashif see me Thursday at half past four? => Thursday 17 December 2026 at 16:30 · Dr. Kashif Mir does not work on Thursdays. Working days are Monday, Wednesday, Friday. Choose an available time with Dr. Kashif Mir.
+INDEX CREATE UNIQUE INDEX one_booked_slot ON shifa.appointments USING btree (doctor_id, starts_at) WHERE (status = 'BOOKED'::text)
+PASS race: 2 blocked writers, winner hira conflict bilal rows 1
+PASS duplicate direct INSERT rejected with SQLSTATE 23505 on one_booked_slot
+PASS nearest slot picked by natural language and booked only after consent
+PASS persisted reschedule, old slot rebooked, audit record {
+  id: '10',
+  action: 'move',
+  patient: 'Usama Tariq',
+  actor: 'Usama Tariq',
+  doctor: 'kashif',
+  old: '2026-12-16T16:00',
+  next: '2026-12-21T15:30',
+  at: '2026-12-15T11:12'
+}
+PASS concurrent replay, No, cancelled slot reused, cancelled row retained
+PASS reset across existing sessions
+Chrome 158.0.8127.109
+UI login 1280 1280 []
+UI patient 1280 1280 []
+UI reception-phone 375 375 []
+UI reset-dialog 375 375 []
+CHECKING Checking the doctor's schedule…
+UI review 1280 1280 []
+SAVING Saving your confirmed appointment…
+SYNC elapsed ms 4438
+UI small-login 320 320 []
+UI small-patient 320 320 []
+UI booking-dialog 320 320 []
+UI small-conflict 320 320 []
+UI small-proposal 320 320 []
+UI small-cancelled 320 320 []
+PASS remaining quick logins, starter prompts and account switching
+PASS Chrome alternate keyboard, mobile touch, negative login, visibility, controls, conflict, confirm and cancel
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:53980
+- Network:       http://127.0.0.1:53980
+✓ Ready in 372ms
+✓ Running next.config.ts took 67ms
+PASS application restart preserves booking, session, chat, history and usable pending proposal
+PASS Chrome desktop and mobile, session restore, cross-device refresh, filters, manual booking/rescheduling, logout and reset
+▲ Next.js 16.5.1
+- Local:         http://127.0.0.1:53980
+- Network:       http://127.0.0.1:53980
+✓ Ready in 415ms
+✓ Running next.config.ts took 67ms
+PASS live intent Gemini move 2026-12-21T16:30  5498 ms
+PASS live intent Gemini move 2026-12-22T12:30  1769 ms
+
+Final offline rerun, npm.cmd test -- --judge --browser (selected lines)
+31 integration groups passed
+PASS single reception poll with 5500 ms network delay
+SYNC elapsed ms 9525
+PASS Chrome alternate keyboard, mobile touch, negative login, visibility, controls, conflict, confirm and cancel
+PASS application restart preserves booking, session, chat, history and usable pending proposal
+PASS Chrome desktop and mobile, session restore, cross-device refresh, filters, manual booking/rescheduling, logout and reset
