@@ -1,32 +1,35 @@
 <div align="center">
 
-  <img src="app/icon.svg" alt="ShifaCare logo" width="72" />
-
-  <h1>ShifaCare — AI-Powered Clinic Booking Assistant</h1>
+  <h1><img src="readme-assets/banner.png" alt="ShifaCare — AI-Powered Clinic Booking Assistant" width="100%" /></h1>
 
   <p><strong>Book, reschedule and manage clinic appointments through natural-language conversations.</strong></p>
-  <p>Built at Infinity Hack '26 · COMSATS University, Lahore Campus</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-    <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
-    <img src="https://img.shields.io/badge/Gemini-AI-4285F4?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini AI" />
+    <img src="readme-assets/tech-next-js.png" alt="Next.js" height="28" />
+    <img src="readme-assets/tech-typescript.png" alt="TypeScript" height="28" />
+    <img src="readme-assets/tech-react.png" alt="React" height="28" />
+    <img src="readme-assets/tech-postgresql.png" alt="PostgreSQL" height="28" />
+    <img src="readme-assets/tech-supabase.png" alt="Supabase" height="28" />
+    <img src="readme-assets/tech-gemini-ai.png" alt="Gemini AI" height="28" />
+    <img src="readme-assets/tech-vercel.png" alt="Vercel" height="28" />
   </p>
 
   <p>
-    <a href="https://github.com/huzaifa2612/ShifaCare"><img src="https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="View repository" /></a>
-    <a href="#getting-started"><img src="https://img.shields.io/badge/Run_Locally-00685E?style=for-the-badge&logo=gnubash&logoColor=white" alt="Run locally" /></a>
-    <a href="#testing-and-quality-assurance"><img src="https://img.shields.io/badge/Testing_%26_QA-2563EB?style=for-the-badge" alt="Testing and QA" /></a>
+    <a href="https://shifa-care-phi.vercel.app/"><img src="readme-assets/live-demo.png" alt="Live Demo" height="38" /></a>
+    <a href="#local-setup"><img src="readme-assets/run-locally.png" alt="Run Locally" height="38" /></a>
+    <a href="#architecture-overview"><img src="readme-assets/architecture.png" alt="Architecture" height="38" /></a>
+    <a href="#test-results"><img src="readme-assets/testing-qa.png" alt="Testing and QA" height="38" /></a>
   </p>
+
+  <p><a href="https://shifa-care-phi.vercel.app/"><strong>shifa-care-phi.vercel.app</strong></a></p>
 
 </div>
 
 ---
 
-## Project Overview
+<a name="section-project-overview"></a>
+
+## ![Project Overview](readme-assets/heading-project-overview.png)
 
 ShifaCare is a full-stack appointment-management system for a fictional family clinic in Islamabad. It enables patients to book, reschedule, cancel and check appointment availability by chatting in English or Roman Urdu. Reception staff can monitor appointments and their change history through a separate dashboard.
 
@@ -36,19 +39,21 @@ This approach addresses scheduling conflicts and reduces repetitive administrati
 
 > **Project scope:** A working hackathon MVP using fictional accounts and clinic data. It is an appointment assistant, not a medical diagnosis or treatment system.
 
-## Application Preview
+<a name="app-preview"></a>
+
+## ![Application Preview](readme-assets/heading-application-preview.png)
 
 ### Patient Portal
 
 <p align="center">
-  <img src="qa-evidence/review.png" alt="Patient portal showing a rescheduling proposal, current appointment and doctor schedules" width="900" />
+  <img src="readme-assets/patient-portal.png" alt="Patient portal showing a rescheduling proposal, current appointment and doctor schedules" width="900" />
 </p>
 <p align="center"><em>Patients review the proposed change before confirming it. The existing appointment stays unchanged during review.</em></p>
 
 ### Reception Dashboard
 
 <p align="center">
-  <img src="qa-evidence/reception.png" alt="Reception dashboard showing appointment statistics, doctor and date filters, and change history" width="900" />
+  <img src="readme-assets/reception-dashboard.png" alt="Reception dashboard showing appointment statistics, doctor and date filters, and change history" width="900" />
 </p>
 <p align="center"><em>Reception staff can monitor bookings, cancellations and appointment history in one place.</em></p>
 
@@ -56,16 +61,18 @@ This approach addresses scheduling conflicts and reduces repetitive administrati
 <summary><strong>View mobile appointment conflict handling</strong></summary>
 
 <p align="center">
-  <img src="qa-evidence/small-conflict.png" alt="Mobile portal offering alternative appointment times when a requested slot is booked" width="320" />
+  <img src="readme-assets/mobile-conflict.png" alt="Mobile portal offering alternative appointment times when a requested slot is booked" width="320" />
 </p>
 <p align="center"><em>When a requested slot is unavailable, the assistant offers actual available alternatives.</em></p>
 
 </details>
 
-## Key Features
+<a name="section-key-features"></a>
+
+## ![Key Features](readme-assets/heading-key-features.png)
 
 | Patient Portal | Reception Portal |
-| ---- | ---- |
+| --- | --- |
 | English and Roman Urdu conversational assistant | View all patient appointments |
 | Book, reschedule and cancel appointments | Filter by doctor and date |
 | Check availability and browse 30-minute slots manually | Counts for booked, today's and cancelled visits |
@@ -81,7 +88,9 @@ This approach addresses scheduling conflicts and reduces repetitive administrati
 - **Graceful degradation:** Gemini, OpenRouter, deterministic parsing and manual selection provide multiple ways to complete an appointment request.
 - **Persistent state:** Appointments, proposals, conversation context, sessions and change history are stored in PostgreSQL.
 
-## Technology Stack
+<a name="section-technology-stack"></a>
+
+## ![Technology Stack](readme-assets/heading-technology-stack.png)
 
 | Layer | Technologies |
 | --- | --- |
@@ -92,7 +101,9 @@ This approach addresses scheduling conflicts and reduces repetitive administrati
 | Deployment | Vercel, Supabase |
 | Testing | Node.js assertions, Playwright Core, axe-core, TypeScript |
 
-## System Architecture
+<a name="architecture-overview"></a>
+
+## ![System Architecture](readme-assets/heading-system-architecture.png)
 
 ```mermaid
 flowchart TD
@@ -129,7 +140,9 @@ Missing keys, provider errors, timeouts and invalid structured responses trigger
 
 The LLM extracts the intended action, doctor, date and time; it cannot grant consent, execute SQL or decide whether a slot is actually available. ShifaCare integrates pretrained models through APIs. No model was trained or fine-tuned for this project.
 
-## How It Works
+<a name="section-how-it-works"></a>
+
+## ![How It Works](readme-assets/heading-how-it-works.png)
 
 Consider Bilal, who already has an appointment with Dr. Nadia on Thursday, 17 December at 11:00.
 
@@ -157,7 +170,9 @@ Together with transactions, row-level locks and conflict handling, this ensures 
 
 Pending proposals expire after **15 minutes of real time** and are single-use. Rejected, expired, foreign or previously handled proposals cannot successfully change an appointment.
 
-## Database Design
+<a name="section-database-design"></a>
+
+## ![Database Design](readme-assets/heading-database-design.png)
 
 All application data is stored in a private PostgreSQL schema named `shifa`.
 
@@ -186,7 +201,9 @@ The database uses primary and foreign keys, check constraints, indexes and trans
 
 These measures are implemented safeguards for a demo, not a security or healthcare compliance certification.
 
-## Project Structure
+<a name="section-project-structure"></a>
+
+## ![Project Structure](readme-assets/heading-project-structure.png)
 
 ```text
 ShifaCare/
@@ -228,6 +245,7 @@ ShifaCare/
 │   ├── judge-browser.mjs
 │   └── mock-provider.cjs
 ├── qa-evidence/
+├── readme-assets/
 ├── .env.example
 ├── .gitignore
 ├── .vercelignore
@@ -241,7 +259,7 @@ ShifaCare/
 └── README.md
 ```
 
-Generated dependencies, build output, local database files and private environment files are omitted from the tree.
+The tree shows the project source archive layout with the README assets added. Generated dependencies, build output, local database files and private environment files are omitted.
 
 | Module | What it does |
 | --- | --- |
@@ -257,8 +275,11 @@ Generated dependencies, build output, local database files and private environme
 | `db/` | Database migration, doctor schedules and initial demo visits |
 | `scripts/` | Database installation, deployment helpers, smoke checks, integration and browser tests |
 | `qa-evidence/`, `QA_REPORT.md` | Recorded test output, screenshots and development QA findings |
+| `readme-assets/` | README banner, colored headings, navigation graphics, screenshots and QA transcript |
 
-## API Reference
+<a name="section-api-reference"></a>
+
+## ![API Reference](readme-assets/heading-api-reference.png)
 
 The API uses session-cookie authentication. There are three route paths with the following supported methods:
 
@@ -288,7 +309,9 @@ A successful final event contains a `data` object with the patient's own dashboa
 
 Non-streaming API errors include HTTP 400 (invalid request), 401 (authentication required or invalid credentials), 403 (forbidden action) and 503 (unavailable backend). Once chat streaming begins, errors such as missing appointments or stale proposals are returned as JSON error events within the stream rather than changing the HTTP status.
 
-## Getting Started
+<a name="local-setup"></a>
+
+## ![Getting Started](readme-assets/heading-getting-started.png)
 
 ### Prerequisites
 
@@ -352,7 +375,9 @@ npm.cmd run build
 npm.cmd start
 ```
 
-## Try the Demo
+<a name="section-try-the-demo"></a>
+
+## ![Try the Demo](readme-assets/heading-try-the-demo.png)
 
 The clinic clock is fixed to **15 December 2026, 09:00 AM (Asia/Karachi)** by default, so the original hackathon scenarios remain reproducible. Booking checks use this clock; session/proposal expiry and history timestamps use real time.
 
@@ -391,9 +416,11 @@ Review the response and confirm the proposed change. Open reception in a separat
 
 > The **Reset demo data** action clears all demo appointments, proposals, conversations and change history, then restores the initial three visits. Use it only in your own dedicated demonstration environment. Do not enter real patient information into these shared demo accounts.
 
-## Testing and Quality Assurance
+<a name="test-results"></a>
 
-The [development QA report](QA_REPORT.md) records the results below from a disposable local PostgreSQL database and a production build. Supabase connectivity was checked separately.
+## ![Testing and Quality Assurance](readme-assets/heading-testing-and-quality-assurance.png)
+
+The project’s original development QA report records the results below from a disposable local PostgreSQL database and a production build. Supabase connectivity was checked separately.
 
 | Verification | Recorded Result |
 | --- | --- |
@@ -428,19 +455,24 @@ npm.cmd test -- --judge --browser
 
 Append `--live-ai` only for live model checks with both provider keys configured. Do not point tests or reset operations at a shared production database.
 
-See the [recorded test output](qa-evidence/results.txt) for detailed test evidence.
+See the [recorded test output](readme-assets/qa-results.txt) for detailed test evidence.
 
-## Deployment
+<a name="section-deployment"></a>
 
-ShifaCare uses a Vercel-compatible Next.js deployment with a Supabase-hosted PostgreSQL database. The repository includes a deployment helper and a verification script. Supabase setup and all five account login/dashboard checks were recorded in the QA report; public Vercel deployment was reported after that development checkpoint.
+## ![Deployment](readme-assets/heading-deployment.png)
 
-- **Source:** [github.com/huzaifa2612/ShifaCare](https://github.com/huzaifa2612/ShifaCare)
+ShifaCare is hosted on Vercel with Supabase as its PostgreSQL database. The project includes deployment and verification scripts. Supabase setup and all five account sign-in/dashboard checks were recorded in the development QA report.
+
+- **Live application:** [Launch ShifaCare](https://shifa-care-phi.vercel.app/)
+- **Source:** `github.com/huzaifa2612/ShifaCare`
 - **Hosting:** Vercel (application), Supabase (database)
 - **Configuration:** Server-only environment variables in Vercel; no private credentials in source control.
 
-<!-- Add the actual public Live Demo and Demo Video URLs here when available. -->
 
-## Limitations and Future Improvements
+
+<a name="section-limitations-and-future-improvements"></a>
+
+## ![Limitations and Future Improvements](readme-assets/heading-limitations-and-future-improvements.png)
 
 | Current Limitation | Possible Improvement |
 | --- | --- |
@@ -453,7 +485,9 @@ ShifaCare uses a Vercel-compatible Next.js deployment with a Supabase-hosted Pos
 
 ShifaCare is not intended for real-world diagnosis, treatment, emergency triage or clinical record management in its present form.
 
-## Hackathon and Team
+<a name="section-hackathon-and-team"></a>
+
+## ![Hackathon and Team](readme-assets/heading-hackathon-and-team.png)
 
 | Detail | Information |
 | --- | --- |
